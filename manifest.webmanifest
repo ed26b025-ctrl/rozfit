@@ -1,0 +1,21 @@
+{
+  "name": "RozFit — Daily Wellness for All of India",
+  "short_name": "RozFit",
+  "description": "AI Indian food photo counter, 100+ real recipes, age-smart workouts, hair & mind care, and real-time health circles.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#3B7A57",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
