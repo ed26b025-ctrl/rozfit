@@ -1286,12 +1286,13 @@ function renderKitchen() {
   const filtered = getFilteredRecipes(p);
 
   // Pick smart household gap-filler recommendation
+  const allRecs = getAllRecipes();
   const gapPick =
-    p.mood === "Craving Sweet" || (p.gender === "female" && (p.cycleDay || 0) >= 18)
-      ? RECIPES.find((r) => r.id === "ragi-mug-cake")
+    (p.mood === "Craving Sweet" || (p.gender === "female" && (p.cycleDay || 0) >= 18)
+      ? allRecs.find((r) => r.category === "dessert")
       : proteinLeft > 20
-      ? RECIPES.find((r) => r.id === "soya-keema-bowl")
-      : RECIPES.find((r) => r.id === "makhana-chana-crunch");
+      ? allRecs.find((r) => r.protein >= 20)
+      : allRecs.find((r) => r.category === "snack")) || allRecs[0];
 
   return `
     <div class="view-enter stack-12">
