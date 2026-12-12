@@ -6231,19 +6231,25 @@ function initGlobalChrome() {
     };
   }
 
-  document.getElementById("desktop-calm-btn").onclick = () => {
-    const p = getProfile();
-    p.calmMode = !p.calmMode;
-    saveState();
-    render();
-    showToast(p.calmMode ? "50+ Calm Large Text On" : "Standard Gen-Z View");
-  };
+  const deskCalmBtn = document.getElementById("desktop-calm-btn");
+  if (deskCalmBtn) {
+    deskCalmBtn.onclick = () => {
+      const p = getProfile();
+      p.calmMode = !p.calmMode;
+      saveState();
+      render();
+      showToast(p.calmMode ? "50+ Calm Large Text On" : "Standard View");
+    };
+  }
 
-  document.getElementById("desktop-sound-btn").onclick = () => {
-    state.soundOn = !state.soundOn;
-    saveState();
-    syncShellChrome();
-  };
+  const deskSoundBtn = document.getElementById("desktop-sound-btn");
+  if (deskSoundBtn) {
+    deskSoundBtn.onclick = () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      syncShellChrome();
+    };
+  }
 }
 
 async function loadRecipesFromSupabase() {

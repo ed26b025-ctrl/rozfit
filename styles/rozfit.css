@@ -1,6 +1,6 @@
 :root {
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
 
   /* Elite Performance & Longevity — Light Palette */
   --stage-bg: #eef0f3;
@@ -130,15 +130,19 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 44px;
-  padding: 20px;
+  gap: 52px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(15, 118, 110, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(79, 70, 229, 0.06), transparent 44%),
+    var(--stage-bg);
 }
 
 .desktop-helper {
-  width: 260px;
+  width: 280px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .helper-badge {
@@ -147,17 +151,20 @@ button {
   border-radius: var(--r-pill);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.1em;
+  color: var(--matcha);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .helper-brand {
   margin: 0;
-  font-size: 2.6rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-family: var(--font-serif);
+  font-size: 3.1rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
 }
 
 .helper-sub {
