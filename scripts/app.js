@@ -1138,7 +1138,7 @@ function renderToday() {
       <!-- Medicine & Supplement Tracker -->
       <section class="bento-card">
         <div class="card-head">
-          <span class="card-kicker">💊 Enrolled Medicines &amp; Schedule</span>
+          <span class="card-kicker" style="display:inline-flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>Enrolled Medicines &amp; Schedule</span>
           <button class="pill-btn is-soft" id="add-med-btn" type="button">+ Enroll</button>
         </div>
         <div class="stack-12" style="gap:7px;">
@@ -5021,7 +5021,7 @@ function renderAuthScreen() {
           <div>🍲 <strong>${dbRecipes.length || "100+"} Real Recipes</strong></div>
           <div>📷 <strong>AI Plate Scanner</strong></div>
           <div>💪 <strong>Custom Move Plan</strong></div>
-          <div>💊 <strong>Meds &amp; Cycle Sync</strong></div>
+          <div><strong>Meds &amp; Cycle Sync</strong></div>
         </div>
       </section>
     </div>
