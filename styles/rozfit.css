@@ -420,7 +420,7 @@ body[data-theme="dark"] .app-header {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 4px 16px 104px;
+  padding: 4px 16px 120px;
   scroll-behavior: smooth;
   scrollbar-width: none;
 }
@@ -2567,7 +2567,13 @@ body[data-theme="light"] .bottom-dock {
   padding: 7px 4px;
   border-radius: 20px;
   color: var(--ink-muted);
+  outline: none;
   transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.dock-btn:focus,
+.dock-btn:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 .dock-btn:active {
   transform: scale(0.92);

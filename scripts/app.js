@@ -868,15 +868,15 @@ function renderToday() {
 
         <div style="margin:6px 0 14px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
           <button class="pill-btn is-primary" id="today-fill-gaps-btn" type="button">Meal Suggestions</button>
-          <button class="pill-btn" id="today-snap-btn" type="button">Scan Plate</button>
-          <button class="pill-btn is-soft" id="today-sci-targets-btn" type="button">${t(state.lang, "sci_targets_btn")}</button>
+          <button class="pill-btn" id="today-snap-btn" type="button" style="background:transparent; border:1px solid var(--card-border);">Scan Plate</button>
+          <button class="pill-btn" id="today-sci-targets-btn" type="button" style="background:transparent; border:none; color:var(--ink-muted);">${t(state.lang, "sci_targets_btn")}</button>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border-radius:14px; background:var(--card-soft); margin-bottom:12px;">
           <div>
-            <span style="display:block; font-size:0.6rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-muted);">Daily Calorie Deficit (Goal: ${sci.desiredDeficit >= 0 ? `−${sci.desiredDeficit}` : `+${Math.abs(sci.desiredDeficit)}`} kcal)</span>
-            <strong style="font-size:0.92rem; color:${deficitKcal >= 0 ? "var(--matcha)" : "var(--terracotta)"};">
-              ${deficitKcal >= 0 ? `−${deficitKcal.toLocaleString()} kcal deficit` : `+${Math.abs(deficitKcal).toLocaleString()} kcal surplus`}
+            <span style="display:block; font-size:0.6rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-muted);">Daily Calorie Goal · ${p.dailyBudgetKcal.toLocaleString()} kcal</span>
+            <strong style="font-size:0.92rem; color:${totals.kcal <= p.dailyBudgetKcal ? "var(--matcha)" : "var(--terracotta)"};">
+              ${totals.kcal <= p.dailyBudgetKcal ? `${(p.dailyBudgetKcal - totals.kcal).toLocaleString()} kcal remaining to hit goal` : `${(totals.kcal - p.dailyBudgetKcal).toLocaleString()} kcal over daily goal`}
             </strong>
           </div>
           <div style="text-align:right; font-size:0.68rem; color:var(--ink-muted);">
@@ -892,22 +892,21 @@ function renderToday() {
             : ""
         }
 
-        <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; padding-top:12px; border-top:1px solid var(--card-border);">
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; padding-top:12px; border-top:1px solid var(--card-border);">
           ${[
-            ["Cal", `${totals.kcal}`, `${energyPct}%`, "var(--lavender)"],
-            ["Prot", `${totals.protein}g`, `${proteinPct}%`, "var(--matcha)"],
-            ["Fiber", `${totals.fiber}g`, `${fiberPct}%`, "var(--terracotta)"],
-            ["Carbs", `${totals.carbs}g`, `${carbsPct}%`, "#d9984a"],
-            ["Vit", `${vitaminsPct}%`, `${vitaminsPct}%`, "#2eb886"]
+            ["Carbs", `${totals.carbs}g / ${carbsTargetG}g`, `${carbsPct}%`, "#d97706"],
+            ["Vitamins & Minerals", `${vitaminsPct}% daily`, `${vitaminsPct}%`, "var(--matcha)"]
           ]
             .map(
               ([lbl, val, pct, col]) => `
-            <div style="text-align:center;">
-              <div style="height:3px; border-radius:999px; background:var(--card-soft); overflow:hidden; margin-bottom:6px;">
+            <div style="text-align:left;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;">
+                <span style="font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">${lbl}</span>
+                <strong style="font-size:0.76rem; font-weight:700;">${val}</strong>
+              </div>
+              <div style="height:4px; border-radius:999px; background:var(--card-soft); overflow:hidden;">
                 <div style="height:100%; width:${pct}; background:${col};"></div>
               </div>
-              <strong style="display:block; font-size:0.78rem; font-weight:700;">${val}</strong>
-              <span style="display:block; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">${lbl}</span>
             </div>`
             )
             .join("")}
