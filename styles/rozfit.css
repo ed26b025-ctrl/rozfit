@@ -2,35 +2,35 @@
   --font-sans: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
 
-  /* Matcha & Oat — Light Palette */
-  --stage-bg: #ebe7dc;
-  --tray-bg: #f5f3ec;
+  /* Elite Performance & Longevity — Light Palette */
+  --stage-bg: #eef0f3;
+  --tray-bg: #f8f9fb;
   --card-bg: #ffffff;
-  --card-soft: #efece3;
-  --card-border: rgba(24, 23, 21, 0.08);
-  --ink: #181715;
-  --ink-muted: #5c5b55;
-  --ink-soft: #8d8a81;
+  --card-soft: #f1f3f6;
+  --card-border: rgba(15, 23, 42, 0.08);
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-soft: #94a3b8;
 
-  --matcha: #1d7a4c;
-  --matcha-bright: #2e9a65;
-  --matcha-soft: #eaf5ef;
-  --terracotta: #b88a44;
-  --terracotta-soft: #fbf6ec;
-  --lavender: #c49f59;
-  --lavender-soft: #f7f2e4;
-  --lavender-ink: #6b5324;
-  --ring-track: rgba(24, 23, 21, 0.08);
-  --ring-bezel: rgba(184, 138, 68, 0.25);
+  --matcha: #0f766e;
+  --matcha-bright: #10b981;
+  --matcha-soft: #ecfdf5;
+  --terracotta: #d97706;
+  --terracotta-soft: #fffbeb;
+  --lavender: #4f46e5;
+  --lavender-soft: #eef2ff;
+  --lavender-ink: #312e81;
+  --ring-track: rgba(15, 23, 42, 0.08);
+  --ring-bezel: rgba(15, 118, 110, 0.22);
 
-  --dark-card: #141714;
-  --dark-card-ink: #f5f3ec;
-  --dark-card-muted: rgba(245, 243, 236, 0.65);
+  --dark-card: #0b0f17;
+  --dark-card-ink: #f8fafc;
+  --dark-card-muted: rgba(248, 250, 252, 0.68);
   --hatch-track: rgba(255, 255, 255, 0.1);
 
-  --dock-bg: rgba(246, 244, 238, 0.92);
-  --shadow-card: 0 10px 28px -14px rgba(24, 23, 21, 0.1), 0 1px 3px rgba(24, 23, 21, 0.04);
-  --shadow-phone: 0 36px 90px -22px rgba(24, 23, 21, 0.24), 0 0 0 1px rgba(24, 23, 21, 0.08);
+  --dock-bg: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-phone: 0 36px 90px -22px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.08);
 
   --r-shell: 42px;
   --r-card: 24px;
@@ -39,29 +39,29 @@
 }
 
 body[data-theme="dark"] {
-  --stage-bg: #0c0e0c;
-  --tray-bg: #111411;
-  --card-bg: #171a17;
-  --card-soft: #222622;
-  --card-border: rgba(245, 243, 236, 0.09);
-  --ink: #f5f3ec;
-  --ink-muted: #a5a298;
-  --ink-soft: #6e756d;
+  --stage-bg: #05070a;
+  --tray-bg: #0b0f17;
+  --card-bg: #111827;
+  --card-soft: #1e293b;
+  --card-border: rgba(248, 250, 252, 0.08);
+  --ink: #f8fafc;
+  --ink-muted: #94a3b8;
+  --ink-soft: #64748b;
 
-  --matcha: #5bb98c;
-  --matcha-bright: #74cfa3;
-  --matcha-soft: rgba(91, 185, 140, 0.15);
-  --terracotta: #c9a66b;
-  --terracotta-soft: rgba(201, 166, 107, 0.15);
-  --lavender: #d4bc84;
-  --lavender-soft: rgba(212, 188, 132, 0.15);
-  --lavender-ink: #f5ebd2;
+  --matcha: #10b981;
+  --matcha-bright: #34d399;
+  --matcha-soft: rgba(16, 185, 129, 0.14);
+  --terracotta: #f59e0b;
+  --terracotta-soft: rgba(245, 158, 11, 0.14);
+  --lavender: #818cf8;
+  --lavender-soft: rgba(129, 140, 248, 0.14);
+  --lavender-ink: #e0e7ff;
   --ring-track: rgba(255, 255, 255, 0.07);
-  --ring-bezel: rgba(212, 188, 132, 0.16);
+  --ring-bezel: rgba(16, 185, 129, 0.2);
 
-  --dark-card: #141714;
-  --dark-card-ink: #f5f3ec;
-  --dark-card-muted: rgba(245, 243, 236, 0.65);
+  --dark-card: #0b0f17;
+  --dark-card-ink: #f8fafc;
+  --dark-card-muted: rgba(248, 250, 252, 0.68);
   --hatch-track: rgba(255, 255, 255, 0.08);
 
   --dock-bg: rgba(22, 28, 24, 0.9);
