@@ -5204,23 +5204,7 @@ function render() {
   if (!authState.ready) {
     if (dock) dock.classList.add("hidden");
     if (header) header.classList.add("hidden");
-    main.innerHTML = `<div class="bento-card" style="margin-top:24px; text-align:center; padding:28px;"><strong>Loading RozFit...</strong><p class="sub-copy" style="margin:6px 0 0;">Connecting to live database &amp; recipes</p></div>`;
-    return;
-  }
-
-  if (!authState.session) {
-    if (dock) dock.classList.add("hidden");
-    if (header) header.classList.add("hidden");
-    main.innerHTML = renderAuthScreen();
-    bindAuthEvents(main);
-    return;
-  }
-
-  if (authState.needsProfileSetup) {
-    if (dock) dock.classList.add("hidden");
-    if (header) header.classList.add("hidden");
-    main.innerHTML = renderProfileSetupScreen();
-    bindAuthEvents(main);
+    main.innerHTML = `<div class="bento-card" style="margin-top:24px; text-align:center; padding:28px;"><strong>Loading RozFit...</strong><p class="sub-copy" style="margin:6px 0 0;">Loading 109 real recipes &amp; studio</p></div>`;
     return;
   }
 
@@ -6380,9 +6364,6 @@ render();
 
 (async function bootRozFit() {
   await loadRecipesFromSupabase();
-  const { data } = await supabase.auth.getSession();
-  await handleSignedInSession(data?.session || null);
-  supabase.auth.onAuthStateChange(async (_event, session) => {
-    await handleSignedInSession(session || null);
-  });
+  authState.ready = true;
+  render();
 })();
